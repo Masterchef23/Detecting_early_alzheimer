@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Alzheimer's Detection</title>
+    <link rel="stylesheet" href="{% static 'predictor/styles.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>Predict Alzheimer's Status</h1>
+        
+        <form action="{% url 'predict_view' %}" method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="Visit">Visit:</label>
+                <input type="number" id="Visit" name="Visit" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="MR_Delay">MR Delay:</label>
+                <input type="number" id="MR_Delay" name="MR_Delay" required>
+            </div>
+
+            <div class="form-group">
+                <label for="M_F">Gender (M=1, F=0):</label>
+                <input type="number" id="M_F" name="M_F" min="0" max="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Age">Age:</label>
+                <input type="number" id="Age" name="Age" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="EDUC">EDUC:</label>
+                <input type="number" id="EDUC" name="EDUC" required>
+            </div>
+
+            <div class="form-group">
+                <label for="SES">SES:</label>
+                <input type="number" id="SES" step="0.1" name="SES" required>
+            </div>
+
+            <div class="form-group">
+                <label for="MMSE">MMSE:</label>
+                <input type="number" id="MMSE" step="0.1" name="MMSE" required>
+            </div>
+
+            <div class="form-group">
+                <label for="CDR">CDR:</label>
+                <input type="number" id="CDR" step="0.1" name="CDR" required>
+            </div>
+
+            <div class="form-group">
+                <label for="eTIV">eTIV:</label>
+                <input type="number" id="eTIV" name="eTIV" required>
+            </div>
+
+            <div class="form-group">
+                <label for="nWBV">nWBV:</label>
+                <input type="number" id="nWBV" step="0.001" name="nWBV" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ASF">ASF:</label>
+                <input type="number" id="ASF" step="0.001" name="ASF" required>
+            </div>
+            
+            <input type="submit" value="Predict">
+        </form>
+        
+        {% if prediction_text %}
+        <div class="prediction-result">
+            <h2>{{ prediction_text }}</h2>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
